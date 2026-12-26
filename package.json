@@ -1,0 +1,13 @@
+{
+  "name": "takror",
+  "version": "0.1.0",
+  "description": "Offline flashcards with spaced repetition, in Uzbek.",
+  "main": "srs.js",
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
+}
