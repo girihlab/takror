@@ -19,7 +19,8 @@
     const cards = [], skipped = [];
     text.split(/\r?\n/).forEach((line, i) => {
       if (!line.trim()) return;
-      const m = /^(.+?)(?:\t|;|\s[-–—]\s)(.+)$/.exec(line);
+      // A tab or semicolon wins over a dash, so "well - being;farovonlik" splits at the semicolon.
+      const m = /^([^\t]+)\t(.+)$/.exec(line) ?? /^([^;]+);(.+)$/.exec(line) ?? /^(.+?)\s[-–—]\s(.+)$/.exec(line);
       if (m && m[1].trim() && m[2].trim()) cards.push(newCard(m[1].trim(), m[2].trim(), today));
       else skipped.push(i + 1);
     });

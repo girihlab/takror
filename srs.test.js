@@ -17,6 +17,10 @@ test('parseList', () => {
   assert.deepEqual(r.cards.map((c) => [c.front, c.back]), [['apple', 'olma'], ['book', 'kitob'], ['well-known', 'mashhur']]);
   assert.deepEqual(r.skipped, [5]);
 });
+test('parseList prefers tabs and semicolons to dashes', () => {
+  const r = s.parseList('well - being;farovonlik\na - b\tc;d', 1);
+  assert.deepEqual(r.cards.map((c) => [c.front, c.back]), [['well - being', 'farovonlik'], ['a - b', 'c;d']]);
+});
 test('merge skips known fronts', () => {
   const c = (f) => s.newCard(f, 'x', 1);
   assert.deepEqual(s.merge([c('Apple')], [c('apple'), c('book'), c('Book')]).map((x) => x.front), ['Apple', 'book']);
